@@ -1,0 +1,6 @@
+/* Shared keyboard navigation for portfolio and case studies. */
+.skip-link { position: absolute; top: 12px; left: 16px; z-index: 1000; padding: 12px 18px; border-radius: 10px; background: #f5f8fe; color: #080f1e; font-weight: 700; transform: translateY(-180%); }
+.skip-link:focus { transform: translateY(0); }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid #78d2f3; outline-offset: 4px; }
+html { scroll-padding-top: 110px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } }

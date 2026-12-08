@@ -1,7 +1,7 @@
 'use strict';
 (() => {
   const search = document.getElementById('library-search');
-  const cards = [...document.querySelectorAll('.book-card')];
+  const cards = [...document.querySelectorAll('#explore .book-card')];
   const pills = [...document.querySelectorAll('.filter-pill')];
   const status = document.getElementById('results-label');
   const empty = document.getElementById('empty-state');
