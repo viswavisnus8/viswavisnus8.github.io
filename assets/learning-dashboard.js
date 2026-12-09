@@ -9,7 +9,7 @@
     a2: 'A2 · Connect everyday ideas, explain a reason and make a simple plan.',
     b1: 'B1 · Explain your view, weigh alternatives and respond to another person.'
   };
-  const challenges = {
+  const challenges = window.LEARNGERMAN_CHALLENGES || {
     a1: [
       ['Wie sagt man „I live in Berlin“?', ['Ich wohne in Berlin.', 'Ich wohnen in Berlin.', 'Ich wohnt in Berlin.'], 0, 'After ich, use wohne: Ich wohne in Berlin.'],
       ['Der Film beginnt um halb acht. Wann beginnt er?', ['7:30', '8:30', '8:00'], 0, 'Halb acht means halfway to eight: 7:30.'],
@@ -27,9 +27,19 @@
     ]
   };
   let level = 'a1', question = 0;
-  try { question = Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',day:'numeric'}).format(new Date())) % 3; } catch (_) { /* First challenge remains available. */ }
+  const topicSelect = $('challenge-topic');
+  const levelSelect = $('challenge-level-select');
+  function pool() {
+    const filtered=challenges[level].filter(item => topicSelect.value==='all' || (item[4] || 'grammar')===topicSelect.value);
+    return filtered.length ? filtered : challenges[level];
+  }
+  try { question = Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',day:'numeric'}).format(new Date())) % pool().length; } catch (_) { /* First challenge remains available. */ }
   function drawChallenge() {
-    const item = challenges[level][question];
+    const items=pool(); question=((question%items.length)+items.length)%items.length;
+    const item = items[question];
+    $('challenge-counter').textContent='Question '+(question+1)+' of '+items.length;
+    $('previous-challenge').disabled=question===0;
+    $('next-challenge').textContent=question===items.length-1 ? 'Start again ↻' : 'Next question →';
     $('challenge-level').textContent = level.toUpperCase();
     $('challenge-question').textContent = item[0];
     $('challenge-feedback').textContent = '';
@@ -45,14 +55,18 @@
       return button;
     }));
   }
-  for (const button of levelButtons) button.addEventListener('click', () => {
-    level = button.dataset.practiceLevel;
-    for (const other of levelButtons) other.setAttribute('aria-pressed',String(other === button));
+  function selectLevel(nextLevel) {
+    level = nextLevel; question=0; levelSelect.value=level;
+    for (const other of levelButtons) other.setAttribute('aria-pressed',String(other.dataset.practiceLevel === level));
     for (const link of skillLinks) link.href = 'practice.html#' + level + '-' + link.dataset.practiceSkill;
     $('level-description').textContent = descriptions[level];
     drawChallenge();
-  });
-  $('next-challenge').addEventListener('click',()=>{question=(question+1)%3;drawChallenge();});
+  }
+  for (const button of levelButtons) button.addEventListener('click',()=>selectLevel(button.dataset.practiceLevel));
+  levelSelect.addEventListener('change',()=>selectLevel(levelSelect.value));
+  topicSelect.addEventListener('change',()=>{question=0;drawChallenge();});
+  $('next-challenge').addEventListener('click',()=>{question=(question+1)%pool().length;drawChallenge();});
+  $('previous-challenge').addEventListener('click',()=>{question=Math.max(0,question-1);drawChallenge();});
   drawChallenge();
   const browser = $('lesson-browser'), search = $('lesson-search'), show = $('show-lessons');
   function setExpanded(expanded) {
