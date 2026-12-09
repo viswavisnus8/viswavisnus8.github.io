@@ -4,6 +4,15 @@
   // Content is always visible by default, even without JavaScript or browser support.
   if (preference.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
   const active = new Set();
+  const revealed = new WeakSet();
+  const easing = 'cubic-bezier(.22,1,.36,1)';
+  function play(element, frames, duration, delay) {
+    try {
+      const animation = element.animate(frames, { duration, delay, easing, fill: 'backwards' });
+      active.add(animation);
+      animation.finished.then(() => active.delete(animation), () => active.delete(animation));
+    } catch (_) { /* Content stays visible if animation is unavailable. */ }
+  }
   const selector = '.section-heading, .about-card, .approach-item, .experience-card, .project, .tech-card, .proof-card, .showcase-shell, .contact-panel, .expertise-grid > article, .expertise > h2';
   const candidates = Array.from(document.querySelectorAll('main ' + selector.split(', ').join(', main ')));
   const observer = new IntersectionObserver(entries => {
@@ -11,19 +20,24 @@
       if (!entry.isIntersecting) continue;
       const element = entry.target;
       observer.unobserve(element);
-      if (preference.matches) continue;
+      if (preference.matches || revealed.has(element)) continue;
+      revealed.add(element);
+      const heading = element.matches('.section-heading, .expertise > h2');
+      const contact = element.matches('.contact-panel');
       const siblings = Array.from(element.parentElement.children).filter(child => child.matches(selector));
-      const delay = Math.min(Math.max(0, siblings.indexOf(element)), 3) * 70;
-      try {
-        const animation = element.animate([
-          { opacity: 0, transform: 'translateY(22px)' },
-          { opacity: 1, transform: 'translateY(0)' }
-        ], { duration: 580, delay, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
-        active.add(animation);
-        animation.finished.then(() => active.delete(animation), () => active.delete(animation));
-      } catch (_) { /* Leave content visible if animation is unavailable. */ }
+      const delay = heading ? 0 : 90 + Math.min(Math.max(0, siblings.indexOf(element)), 3) * 110;
+      const distance = heading ? 40 : contact ? 36 : 52;
+      play(element, [
+        { opacity: 0, transform: `translateY(${distance}px)` },
+        { opacity: 1, transform: 'translateY(0)' }
+      ], heading ? 700 : 800, delay);
+      const visual = element.matches('.project') ? element.querySelector('.project-visual') : null;
+      if (visual) play(visual, [
+        { clipPath: 'inset(12% 0 0 0)', transform: 'scale(1.045)' },
+        { clipPath: 'inset(0% 0 0 0)', transform: 'scale(1)' }
+      ], 1000, delay + 100);
     }
-  }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px -64px 0px' });
   for (const element of candidates) {
     const rect = element.getBoundingClientRect();
     // Do not fade out content that was already visible when this script loaded.
@@ -43,3 +57,4 @@
     if (preference.removeEventListener) preference.removeEventListener('change', stopMotion);
   }, { once: true });
 })();
+
