@@ -13,6 +13,4 @@
 .site-greeting.is-leaving { transform: translateY(-105%); visibility: hidden; }
 .site-greeting__word { margin: 0; font: 400 clamp(36px, 7vw, 76px)/1.3 Georgia, 'Nirmala UI', serif; }
 .site-greeting__word::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 18px; background: #78d2f3; border-radius: 50%; vertical-align: middle; }
-.site-greeting__skip { min-height: 44px; padding: 10px 20px; border: 1px solid #53677d; border-radius: 24px; background: transparent; color: #e1e8ef; font: inherit; font-size: 13px; cursor: pointer; }
-.site-greeting__skip:focus-visible { outline: 3px solid #78d2f3; outline-offset: 5px; }
 @media (prefers-reduced-motion: reduce) { .site-greeting { display: none; transition: none; } }
