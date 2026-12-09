@@ -4,7 +4,6 @@
 .learning-promise span::before { content:'✓ '; color:#66e3c8; }
 .challenge-card { position:relative; padding:clamp(22px,3vw,34px); border:1px solid #557d96; border-radius:24px; background:radial-gradient(ellipse at 100% 0,#28576c,transparent 65%),#12253b; box-shadow:0 24px 55px #0004; }
 .challenge-top { display:flex; align-items:center; justify-content:space-between; gap:14px; }
-.challenge-level { padding:4px 10px; border:1px solid #70bbaa; border-radius:9px; color:#99f0d9; font-weight:800; }
 .challenge-card h2 { font-size:clamp(24px,3vw,38px); line-height:1.12; margin:20px 0; letter-spacing:-1px; }
 .challenge-card #challenge-question { color:#f5f8fb; font-size:15px; }
 .challenge-options { display:grid; gap:8px; }
@@ -15,14 +14,6 @@
 .challenge-options button:disabled { opacity:1; cursor:default; }
 .challenge-card .feedback { min-height:42px; font-size:12px; line-height:1.5; margin:13px 0 0; }
 .challenge-next { border:0; background:none; color:#a6d7e9; padding:9px 0 0; font-size:12px; text-decoration:underline; text-underline-offset:4px; }
-.challenge-card .challenge-intro {font-size:12px;color:#b6d0df;margin:0 0 15px;}
-.challenge-controls {display:grid;grid-template-columns:.65fr 1.35fr;gap:12px;}
-.challenge-controls label {display:grid;gap:5px;color:#b6d0df;font-size:11px;}
-.challenge-controls select {width:100%;min-height:40px;border:1px solid #476d83;border-radius:8px;background:#0c2133;color:#ecf7ff;padding:7px 10px;font:inherit;font-size:12px;color-scheme:dark;}
-.challenge-controls select:focus-visible {outline:3px solid #66e3c8;outline-offset:3px;}
-.challenge-counter {font-size:11px!important;color:#9bc5d6!important;margin:13px 0 5px!important;}
-.challenge-navigation {display:flex;justify-content:space-between;gap:20px;}
-.challenge-navigation button:disabled {opacity:.4;cursor:default;}
 .learning-jumps { display:flex; flex-wrap:wrap; gap:12px 28px; padding:18px 0; border-block:1px solid #2d485f; margin-bottom:30px; color:#9dc4da; font-size:12px; }
 .learning-jumps a:hover { color:#a8f2dc; }
 .level-picker { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:25px 0 15px; }

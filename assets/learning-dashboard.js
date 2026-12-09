@@ -27,20 +27,14 @@
     ]
   };
   let level = 'a1', question = 0;
-  const topicSelect = $('challenge-topic');
-  const levelSelect = $('challenge-level-select');
-  function pool() {
-    const filtered=challenges[level].filter(item => topicSelect.value==='all' || (item[4] || 'grammar')===topicSelect.value);
-    return filtered.length ? filtered : challenges[level];
+  // One continuous sequence alternates levels without visitor-facing categories.
+  const mixed = [];
+  const banks = Object.values(challenges);
+  for (let i=0; i<Math.max(...banks.map(items=>items.length)); i++) {
+    for (const items of banks) if (items[i]) mixed.push(items[i]);
   }
-  try { question = Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',day:'numeric'}).format(new Date())) % pool().length; } catch (_) { /* First challenge remains available. */ }
   function drawChallenge() {
-    const items=pool(); question=((question%items.length)+items.length)%items.length;
-    const item = items[question];
-    $('challenge-counter').textContent='Question '+(question+1)+' of '+items.length;
-    $('previous-challenge').disabled=question===0;
-    $('next-challenge').textContent=question===items.length-1 ? 'Start again ↻' : 'Next question →';
-    $('challenge-level').textContent = level.toUpperCase();
+    const item = mixed[question];
     $('challenge-question').textContent = item[0];
     $('challenge-feedback').textContent = '';
     $('challenge-options').replaceChildren(...item[1].map((text,index) => {
@@ -56,17 +50,13 @@
     }));
   }
   function selectLevel(nextLevel) {
-    level = nextLevel; question=0; levelSelect.value=level;
+    level = nextLevel;
     for (const other of levelButtons) other.setAttribute('aria-pressed',String(other.dataset.practiceLevel === level));
     for (const link of skillLinks) link.href = 'practice.html#' + level + '-' + link.dataset.practiceSkill;
     $('level-description').textContent = descriptions[level];
-    drawChallenge();
   }
   for (const button of levelButtons) button.addEventListener('click',()=>selectLevel(button.dataset.practiceLevel));
-  levelSelect.addEventListener('change',()=>selectLevel(levelSelect.value));
-  topicSelect.addEventListener('change',()=>{question=0;drawChallenge();});
-  $('next-challenge').addEventListener('click',()=>{question=(question+1)%pool().length;drawChallenge();});
-  $('previous-challenge').addEventListener('click',()=>{question=Math.max(0,question-1);drawChallenge();});
+  $('next-challenge').addEventListener('click',()=>{question=(question+1)%mixed.length;drawChallenge();});
   drawChallenge();
   const browser = $('lesson-browser'), search = $('lesson-search'), show = $('show-lessons');
   function setExpanded(expanded) {
