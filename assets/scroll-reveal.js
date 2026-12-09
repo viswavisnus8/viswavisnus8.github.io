@@ -25,7 +25,7 @@
         revealed.delete(element);
         continue;
       }
-      if (preference.matches || revealed.has(element)) continue;
+      if (preference.matches || revealed.has(element) || element.closest('.stack-ready')) continue;
       revealed.add(element);
       const heading = element.matches('.section-heading, .expertise > h2');
       const contact = element.matches('.contact-panel');
@@ -64,4 +64,3 @@
     if (preference.removeEventListener) preference.removeEventListener('change', stopMotion);
   }, { once: true });
 })();
-

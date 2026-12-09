@@ -57,10 +57,11 @@ html{scroll-padding-top:20px}
 <script defer src="assets/analytics.js"></script>
 <link rel="stylesheet" href="assets/accessibility.css">
 <link rel="canonical" href="https://viswavisnus.com/automation-hub.html">
+<link rel="stylesheet" href="assets/resource-enhancements.css?v=1">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<a class="skip" href="#main">Skip to main content</a>
+
 <div class="shell">
 <aside class="side">
 <a href="index.html" class="logo" aria-label="VISWAVISNUS homepage">VISWAVISNUS<b>.</b></a>
@@ -68,8 +69,10 @@ html{scroll-padding-top:20px}
 <a class="active" href="#overview"><span class="ico" aria-hidden="true">▦</span>Overview</a>
 <a href="#architecture"><span class="ico" aria-hidden="true">◇</span>Architecture</a>
 <a href="#projects"><span class="ico" aria-hidden="true">▤</span>Projects</a>
+<a href="#walkthroughs"><span class="ico" aria-hidden="true">↳</span>Workflow walkthroughs</a>
 <a href="#stack"><span class="ico" aria-hidden="true">⌘</span>Technology stack</a>
-<a href="library.html"><span class="ico" aria-hidden="true">▣</span>Free Reading Library</a>
+<a href="library.html"><span class="ico" aria-hidden="true">▣</span>Free Library &amp; PDFs</a>
+<a href="learngerman/"><span class="ico" aria-hidden="true">文</span>LearnGerman</a>
 <a href="index.html#experience"><span class="ico" aria-hidden="true">♧</span>Experience</a>
 <a href="index.html#contact"><span class="ico" aria-hidden="true">✉</span>Contact</a>
 </nav></div>
@@ -107,7 +110,12 @@ html{scroll-padding-top:20px}
 <article class="project"><div class="project-banner gold"><span class="icon" aria-hidden="true">▦</span><span class="type">PERSONAL OPERATIONS</span><div class="decor" aria-hidden="true"><span></span><i></i><span></span></div></div><div class="project-body"><h3>Telegram Trackers</h3><p>Personal expense and food logging workflow experiments connecting Telegram, n8n and structured data storage for review and tracking.</p><div class="tags"><span>Telegram</span><span>n8n</span><span>Google Sheets</span></div><a href="https://github.com/viswavisnus8" target="_blank" rel="noopener noreferrer">Explore GitHub ↗</a></div></article>
 <article class="project"><div class="project-banner teal"><span class="icon" aria-hidden="true">◷</span><span class="type">INFORMATION WORKFLOWS</span><div class="decor" aria-hidden="true"><span></span><i></i><span></span></div></div><div class="project-body"><h3>Daily Briefing</h3><p>A recurring information-collection and summary workflow concept for organizing updates and reducing manual research and administration.</p><div class="tags"><span>n8n</span><span>Scheduling</span><span>Summaries</span></div><a href="index.html#contact">Discuss this project ↗</a></div></article>
 </div></section>
-<section id="stack"><div class="section-heading"><h2>Technology stack</h2><p>Tools used across selected projects</p></div><div class="stack">
+<section class="resource-section" id="walkthroughs" aria-labelledby="walkthroughs-title"><h2 id="walkthroughs-title">What goes in. What comes out.</h2><p>Three walkthroughs show the business problem, the workflow and the point where someone still needs to check the result. These are explanations of project design, not live status reports.</p><div class="resource-grid">
+<article><h3>Educational video production</h3><p><strong>Problem:</strong> writing, narrating and assembling repeat lessons takes several separate steps.</p><ul><li><strong>Input:</strong> a lesson topic, level and script.</li><li><strong>Process:</strong> generate narration, render captions and scenes, then prepare publishing metadata.</li><li><strong>Output:</strong> a video with a title and description.</li><li><strong>Review:</strong> check language, audio pace, visual readability and publication state.</li></ul><div class="resource-actions"><a href="projects/german-decode.html">Read German Decode case study →</a></div></article>
+<article><h3>Job discovery and review</h3><p><strong>Problem:</strong> job alerts arrive from multiple sources and often contain incomplete descriptions.</p><ul><li><strong>Input:</strong> alert emails or job API results and a candidate profile.</li><li><strong>Process:</strong> normalise links, remove duplicates, retrieve available job details and compare stated requirements.</li><li><strong>Output:</strong> an application review queue with supporting notes.</li><li><strong>Review:</strong> verify requirements, language, location and the application route before applying.</li></ul><p class="resource-note">A fit score is a decision aid based on available evidence, not a hiring prediction. Missing job details can prevent a reliable assessment.</p><div class="resource-actions"><a href="projects/job-discovery.html#results">Try the fictional sample demo →</a></div></article>
+<article><h3>Professional content publishing</h3><p><strong>Problem:</strong> producing posts consistently can lead to repeated topics and visual formats.</p><ul><li><strong>Input:</strong> a topic, writing brief and format rotation.</li><li><strong>Process:</strong> draft the post, check repetition, prepare a visual where needed and call the publishing API.</li><li><strong>Output:</strong> a post and a tracking record.</li><li><strong>Review:</strong> confirm API publication succeeded before treating the post as published.</li></ul><div class="resource-actions"><a href="projects/linkedin-automation.html">Read content pipeline case study →</a></div></article>
+</div></section>
+<section class="resource-section" aria-labelledby="workflow-lessons-title"><h2 id="workflow-lessons-title">Lessons from building the workflows</h2><div class="resource-grid"><article><h3>Keep the original record</h3><p>Retain the source link and prior useful assessment when a later fetch fails. A temporary API failure should not erase the information needed for review.</p></article><article><h3>Separate creation from delivery</h3><p>A rendered video or a drafted caption is only an intermediate result. Confirm the destination accepted it and record the returned publication identifier.</p></article><article><h3>Make failures actionable</h3><p>Record which step failed, a short reason and what can be retried. Limit retries so one broken integration does not create a loop or repeated posts.</p></article></div><div class="resource-actions"><a href="tools/job-application-tracker.html">Use a free application tracker →</a><a href="library.html">Explore free guides &amp; PDFs →</a><a href="learngerman/">Practise German →</a></div></section><section id="stack"><div class="section-heading"><h2>Technology stack</h2><p>Tools used across selected projects</p></div><div class="stack">
 <div class="stackitem"><b>n8n</b><small>Workflow orchestration and integrations</small></div><div class="stackitem"><b>Python</b><small>Automation scripts and video generation</small></div><div class="stackitem"><b>Google Sheets</b><small>Trackers, tabular data and reporting</small></div><div class="stackitem"><b>GitHub Actions</b><small>Scheduled code-based pipelines</small></div>
 </div></section>
 <div class="disclosure"><strong>Privacy and accuracy.</strong> This is a public portfolio, not a connected live operations dashboard. The cards describe actual projects or experiments; they do not represent current service status, uptime, revenue or workflow execution counts. No n8n administration interface or credentials are exposed.</div>

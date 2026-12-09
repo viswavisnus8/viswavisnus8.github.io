@@ -1,0 +1,22 @@
+/* Progressive desktop card stacking. Small screens retain the readable grid. */
+.stack-ready { display: block; }
+.stack-ready > article {
+  position: sticky;
+  top: calc(var(--stack-top, 112px) + var(--stack-index, 0) * 20px);
+  margin-bottom: 28px;
+  transform-origin: center top;
+  scale: var(--stack-scale, 1);
+  box-shadow: 0 -12px 48px #0007;
+}
+.experience-grid.stack-ready > article { padding: 38px; background: linear-gradient(130deg,#172f47,#0c1728); }
+.experience-grid.stack-ready h3 { font-size: clamp(24px,3vw,38px); }
+.experience-grid.stack-ready p { max-width: 850px; }
+.projects-grid.stack-ready > article { display:grid; grid-template-columns:.9fr 1.1fr; background:#101e30; }
+.projects-grid.stack-ready .project-visual { height:100%; min-height:360px; border-bottom:0; }
+.projects-grid.stack-ready .project-content { padding:38px; }
+.projects-grid.stack-ready .project-title { font-size:clamp(25px,3vw,42px); }
+.site-header .nav { gap:clamp(10px,1.15vw,20px); }
+.site-header .nav a { white-space:nowrap; }
+@media(prefers-reduced-motion:reduce) {
+  .stack-ready > article { position:static; scale:1; }
+}
