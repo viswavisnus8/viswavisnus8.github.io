@@ -5,10 +5,13 @@
   if (preference.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
   const active = new Set();
   const revealed = new WeakSet();
+  const current = new WeakMap();
   const easing = 'cubic-bezier(.22,1,.36,1)';
   function play(element, frames, duration, delay) {
     try {
+      current.get(element)?.cancel();
       const animation = element.animate(frames, { duration, delay, easing, fill: 'backwards' });
+      current.set(element, animation);
       active.add(animation);
       animation.finished.then(() => active.delete(animation), () => active.delete(animation));
     } catch (_) { /* Content stays visible if animation is unavailable. */ }
@@ -17,9 +20,11 @@
   const candidates = Array.from(document.querySelectorAll('main ' + selector.split(', ').join(', main ')));
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
       const element = entry.target;
-      observer.unobserve(element);
+      if (!entry.isIntersecting) {
+        revealed.delete(element);
+        continue;
+      }
       if (preference.matches || revealed.has(element)) continue;
       revealed.add(element);
       const heading = element.matches('.section-heading, .expertise > h2');
@@ -41,7 +46,9 @@
   for (const element of candidates) {
     const rect = element.getBoundingClientRect();
     // Do not fade out content that was already visible when this script loaded.
-    if (rect.top >= window.innerHeight && rect.height > 0) observer.observe(element);
+    if (rect.height <= 0) continue;
+    if (rect.top < window.innerHeight && rect.top + rect.height > 0) revealed.add(element);
+    observer.observe(element);
   }
   function stopMotion(event) {
     if (!event.matches) return;
