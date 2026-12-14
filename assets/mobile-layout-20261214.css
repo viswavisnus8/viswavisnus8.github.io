@@ -6,6 +6,8 @@ iframe{max-width:100%}
 .mobile-quest-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border-radius:10px;background:#87e2c7;color:#102e2c!important;font:600 14px/1.3 'Segoe UI',sans-serif;text-decoration:none;margin:5px 0}
 .mobile-quest-link:focus-visible{outline:3px solid #b78a37;outline-offset:3px}
 @media(max-width:767px){
+ .filter-row,.spotlight-choices{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important;gap:8px}
+ .filter-row button,.spotlight-choices button{flex:0 1 auto!important;min-width:0;max-width:100%;white-space:normal!important}
  .container,.wrap,.page-shell,.shell,.content,.main,.article-shell,.detail-hero,.tool-wrap,.reader-main{min-width:0!important;max-width:100%}
  main,section,article,aside,header,footer,form,fieldset,nav,figure{min-width:0}
  h1,h2,h3,p,li,dd,figcaption,a,label,summary{overflow-wrap:anywhere}
