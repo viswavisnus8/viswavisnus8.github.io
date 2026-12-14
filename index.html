@@ -1669,33 +1669,19 @@ body {
 </style>
 <link rel="stylesheet" href="assets/accessibility.css">
 <link rel="canonical" href="https://viswavisnus.com/">
-<link rel="stylesheet" href="assets/greeting.css?v=2">
-<script defer src="assets/greeting.js?v=2"></script>
-<link rel="stylesheet" href="assets/section-stacks.css?v=1">
-<script defer src="assets/section-stacks.js?v=1"></script>
-<script defer src="assets/scroll-reveal.js?v=4"></script>
-</head>
-<body>
+
+
+
+
+
+<link rel="stylesheet" href="assets/site-refresh-20261214.css"><script defer src="assets/site-refresh-20261214.js"></script></head>
+<body class="launch-home">
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="container">
 <!-- =================================
      NAVIGATION
 ================================== -->
-<header class="site-header">
-<a aria-label="Viswa Visnus homepage" class="logo" href="index.html">
-    VISWAVISNUS<span>.</span>
-</a>
-<nav aria-label="Main navigation" class="nav">
-<a href="#about">About</a>
-<a href="#experience">Experience</a>
-<a href="#projects">Projects</a>
-<a href="learngerman/">LearnGerman</a>
-<a href="library.html">Free PDFs</a>
-<a href="automation-hub.html">Automation Hub</a>
-<a href="#contact">Contact</a>
-<a class="nav-contact" href="assets/Viswanathan-Selvaraj-CV-DE.pdf" download>Download CV · DE ↓</a>
-</nav>
-</header>
+<header class="site-header launch-header"><a class="logo" href="index.html">VISWAVISNUS<span>.</span></a><nav aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="learngerman/">Learn German</a><a href="projects/">Projects</a><a href="#contact">Contact</a><a class="launch-cv" href="assets/Viswanathan-Selvaraj-CV-DE.pdf" download>Download CV ↓</a></nav><button type="button" class="launch-motion" data-launch-motion aria-pressed="false">Pause motion</button></header>
 <main id="main" tabindex="-1">
 <!-- =================================
      HERO SECTION
@@ -1705,10 +1691,7 @@ body {
     <p class="hero-intro">Hi, I’m Viswanathan Selvaraj</p>
     <h1 id="hero-title">Business operations<br/> <em>&amp; automation.</em></h1>
     <p>Based in Berlin, I focus on business and sales operations: coordinating teams, tracking performance, and improving recurring work with Power BI, n8n, and Python.</p>
-    <div class="buttons">
-      <a class="btn btn-primary" href="#contact">Let’s connect <span aria-hidden="true">↗</span></a>
-      <a class="btn btn-outline" href="#projects">View projects <span aria-hidden="true">→</span></a>
-    </div>
+    <div class="buttons"><a class="btn btn-primary" href="deutsch-quest/">Play Deutsch Quest →</a><a class="btn btn-outline" href="#projects">Explore my projects ↓</a></div><p class="launch-hero-note">Business operations in Berlin. Building useful systems and learning experiences.</p>
   </div>
   <div class="hero-visual">
     <div class="hero-halo">
@@ -1750,7 +1733,7 @@ body {
 <!-- =================================
      ABOUT ME
 ================================== -->
-<section class="section" id="about">
+<section class="launch-section" id="learn-german" aria-labelledby="launch-learn-title"><div class="launch-heading"><div><span class="launch-kicker">LEARN GERMAN / LITTLE STEPS, REAL LIFE</span><h2 id="launch-learn-title">A new way into German.</h2></div><a href="learngerman/">Explore Learn German →</a></div><div class="launch-feature"><div><span class="launch-kicker" style="color:#83e2c6">DEUTSCH QUEST / FREE TO PLAY</span><h3>One answer.<br>A city comes to life.</h3><p>Learn the German you need for work, friends, travel and appointments. Follow a story, unlock landmarks and understand each answer in English.</p><div class="buttons"><a class="btn btn-primary" href="deutsch-quest/">Play Deutsch Quest →</a><a class="btn btn-outline" href="learngerman/">Find my learning route</a></div><div class="launch-meta"><span>15 questions per level</span><span>Guest play available</span><span>Optional cloud progress</span></div></div><div class="launch-city" aria-hidden="true"><div class="launch-building"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="launch-building"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="launch-building"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="launch-building"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="launch-routes" aria-label="German learning routes"><a class="launch-route" href="deutsch-quest/"><strong>Play Deutsch Quest</strong><span>Light a landmark with every lesson.</span><b>Play the game →</b></a><a class="launch-route" href="projects/german-decode.html#live-video"><strong>Watch German Decoded</strong><span>Everyday conversations, with English support.</span><b>Watch on YouTube ↗</b></a><a class="launch-route" href="learngerman/#practice-picker"><strong>A1–B1 learning</strong><span>Choose a level and practise at your pace.</span><b>Find my next lesson →</b></a><a class="launch-route" href="learngerman/exam-formats.html"><strong>Exam guide</strong><span>Understand the skills and plan your practice.</span><b>Explore the guide →</b></a></div><div class="launch-inline-links"><a href="books/german-weekly-practice-planner.pdf" download>Download weekly practice log · PDF ↓</a><a href="learngerman/#quick-win">Try a Quick Win →</a></div></section><section class="section" id="about">
 <div class="section-heading">
 <div class="eyebrow">01 / About Me</div>
 <h2>
@@ -2004,298 +1987,11 @@ body {
     </article>
   </div>
 </section>
-<section class="section" id="projects">
-<div class="section-heading">
-<div class="eyebrow">03 / Featured Automation Projects</div>
-<h2>
-      Automation projects
-</h2>
-<p>
-      Practical AI and automation projects
-      demonstrating how business problems
-      can be approached through structured
-      digital solutions.
-    </p>
-</div>
-<div class="projects-grid">
-<!-- PROJECT 1: GERMAN DECODE -->
-<article class="project german">
-<div aria-label="German Decode video workflow illustration" class="project-visual">
-<div class="preview-label">
-          GERMAN DECODE / VIDEO ENGINE
-        </div>
-<div class="german-preview">
-<div class="video-phone">
-<small>GERMAN DECODE</small>
-<strong>Feierabend</strong>
-<span>Time after work</span>
-<div class="video-progress"></div>
-</div>
-<div class="video-steps">
-<div class="video-step">
-<b>01</b> Script
-            </div>
-<div class="video-step">
-<b>02</b> Voice
-            </div>
-<div class="video-step">
-<b>03</b> Render
-            </div>
-<div class="video-step">
-<b>04</b> Upload
-            </div>
-</div>
-</div>
-<div class="preview-disclaimer">
-          ILLUSTRATIVE PIPELINE
-        </div>
-</div>
-<div class="project-content">
-<h3 class="project-title">
-          German Decode
-        </h3>
-<p class="project-desc">
-          Automated educational YouTube Shorts
-          production combining AI-assisted
-          scripts, narration, vertical
-          video rendering, and scheduled
-          publishing.
-        </p>
-<div class="project-meta">
-<span class="tag">Python</span>
-<span class="tag">YouTube API</span>
-<span class="tag">GitHub Actions</span>
-</div>
-<div class="project-status">● Demonstrated project · reliability improvements ongoing</div>
-<a class="btn btn-outline" href="projects/german-decode.html">
-          View project details →
-        </a>
-<a class="project-evidence" href="https://www.youtube.com/shorts/k8I-yg1fGTA" target="_blank" rel="noopener noreferrer">Watch a published conversation video ↗</a>
-</div>
-</article>
-<!-- PROJECT 2: LINKEDIN AUTOMATION -->
-<article class="project linkedin">
-<div aria-label="LinkedIn automation illustration" class="project-visual">
-<div class="preview-label">
-          LINKEDIN / AI CONTENT PIPELINE
-        </div>
-<div class="linkedin-preview">
-<div class="linkedin-flow">
-<div class="flow-node">
-<b>Topic</b>
-<small>Input</small>
-</div>
-<span class="flow-arrow">›</span>
-<div class="flow-node">
-<b>Gemini</b>
-<small>Text</small>
-</div>
-<span class="flow-arrow">›</span>
-<div class="flow-node">
-<b>Visual</b>
-<small>AI</small>
-</div>
-<span class="flow-arrow">›</span>
-<div class="flow-node">
-<b>API</b>
-<small>Publish</small>
-</div>
-</div>
-<div class="post-mini">
-<div class="post-user">
-<div class="post-avatar"></div>
-
-              Sample Professional Post
-
-            </div>
-<p>
-              Less manual work.<br/>
-              More meaningful outcomes.
-            </p>
-<em>
-              AI content + visual generation
-            </em>
-</div>
-</div>
-<div class="preview-disclaimer">
-          ILLUSTRATIVE PIPELINE
-        </div>
-</div>
-<div class="project-content">
-<h3 class="project-title">
-          LinkedIn Content Automation
-        </h3>
-<p class="project-desc">
-          AI-generated professional content,
-          image generation, LinkedIn API
-          publishing, and workflow
-          tracking through n8n.
-        </p>
-<div class="project-meta">
-<span class="tag">n8n</span>
-<span class="tag">Gemini</span>
-<span class="tag">Cloudflare AI</span>
-</div>
-<div class="project-status">
-          ● Working Prototype
-        </div>
-<a class="btn btn-outline" href="projects/linkedin-automation.html">
-          View project details →
-        </a>
-<a class="project-evidence" href="https://www.linkedin.com/feed/update/urn:li:activity:7528792235727945729/" target="_blank" rel="noopener noreferrer">See a published LinkedIn post ↗</a>
-</div>
-</article>
-<!-- PROJECT 3: JOB DISCOVERY -->
-<article class="project jobs">
-<div aria-label="Job discovery matching dashboard illustration" class="project-visual">
-<div class="preview-label">
-          JOB DISCOVERY / AI MATCH ENGINE
-        </div>
-<div class="job-preview">
-<div class="job-flow">
-<span>DISCOVER</span>
-<span>›</span>
-<span>AI MATCH</span>
-<span>›</span>
-<span>TRACK</span>
-</div>
-<div class="job-board">
-<div class="board-title">
-              Job Match Dashboard
-              <span>Example</span>
-</div>
-<div class="job-entry">
-<div>
-<b>Facility Manager</b>
-<small>Example employer A · Berlin</small>
-</div>
-<div class="job-fit">
-                88%
-              </div>
-</div>
-<div class="job-entry">
-<div>
-<b>Business Development</b>
-<small>Example employer B · Berlin</small>
-</div>
-<div class="job-fit review">
-                76%
-              </div>
-</div>
-</div>
-</div>
-<div class="preview-disclaimer">
-          ILLUSTRATIVE MATCH SCORES · FICTIONAL EMPLOYERS
-        </div>
-</div>
-<div class="project-content">
-<h3 class="project-title">
-          Job Discovery Automation
-        </h3>
-<p class="project-desc">
-          AI-assisted job discovery,
-          matching, skills analysis,
-          and application tracking
-          using APIs and Google Sheets.
-        </p>
-<div class="project-meta">
-<span class="tag">Job APIs</span>
-<span class="tag">AI Matching</span>
-<span class="tag">Google Sheets</span>
-</div>
-<div class="project-status">
-          ● Working Tracker · In Refinement
-        </div>
-<a class="btn btn-outline" href="projects/job-discovery.html">
-          View project details →
-        </a>
-<a class="project-evidence" href="projects/job-discovery.html#results">Try the interactive sample demo →</a>
-</div>
-</article>
-</div>
-</section>
+<section class="launch-section" id="projects" aria-labelledby="launch-project-title"><div class="launch-heading"><div><span class="launch-kicker">PROJECTS / DIFFERENT IDEAS. ONE PRACTICAL MINDSET.</span><h2 id="launch-project-title">Made to be explored.</h2><p>Automation, learning, curiosity and creativity. Pick the project that interests you.</p></div><a href="projects/">View all projects →</a></div><div class="launch-projects"><article class="launch-project"><div class="launch-art launch-flow" aria-hidden="true"><span>Capture</span><span>Check</span><span>Create</span><span>Deliver</span><small>AUTOMATION / CONNECT THE STEPS</small></div><div class="launch-project-content"><span class="launch-kicker">OPERATIONS MEETS AUTOMATION</span><h3>Useful systems. Clear steps.</h3><p>See how job discovery, content publishing and Telegram trackers turn an input into something useful, with checks along the way.</p><a href="automation-hub.html">Explore Automation Hub →</a></div></article><article class="launch-project"><div class="launch-art launch-orbit" aria-hidden="true"><strong>?</strong><small>AXIOM MIND / STAY CURIOUS</small></div><div class="launch-project-content"><span class="launch-kicker" style="color:#c6b3ff">QUIZZES &amp; EVERYDAY KNOWLEDGE</span><h3>Axiom Mind</h3><p>Quick questions about geography, basic science, anatomy, wonders and people. A separate YouTube project for curious minds.</p><a href="https://www.youtube.com/@Axiom_Mind_offl" target="_blank" rel="noopener noreferrer">Watch Axiom Mind ↗</a></div></article><article class="launch-project"><div class="launch-art launch-talk" aria-hidden="true"><span>Wie geht’s?</span><span>Ganz gut!</span><small>GERMAN DECODED / EVERYDAY CONVERSATIONS</small></div><div class="launch-project-content"><span class="launch-kicker" style="color:#83e2c6">LISTEN. UNDERSTAND. TRY IT.</span><h3>German Decoded</h3><p>German conversation videos with English support, built through a script, voice, rendering and publishing workflow.</p><a href="projects/german-decode.html">See the project &amp; published videos →</a></div></article><article class="launch-project"><div class="launch-art launch-paper"><img src="assets/capybara-book-cover.webp" width="255" height="330" loading="lazy" alt="Little Capybara Colouring Adventures book cover"><strong>Space for<br>little imaginations.</strong></div><div class="launch-project-content"><span class="launch-kicker" style="color:#f3c29d">CHILDREN’S COLOURING BOOKS</span><h3>Books made for colouring.</h3><p>Animal friends, gentle adventures and open spaces to colour. Explore my children’s colouring-book work alongside the digital projects.</p><a href="https://www.amazon.com/s?k=Little+Capybara+Colouring+Adventures+Viswanathan+Selvaraj" target="_blank" rel="noopener noreferrer">Find the book on Amazon ↗</a></div></article></div><div class="launch-inline-links"><a href="projects/job-discovery.html">Job discovery case study →</a><a href="projects/linkedin-automation.html">LinkedIn workflow →</a><a href="library.html">Free Library &amp; PDFs →</a></div></section>
 <!-- =================================
      TECHNOLOGY STACK
 ================================== -->
-<section class="section showcase" id="automation-hub-preview">
-<div class="section-heading">
-<div class="eyebrow">04 / Automation Systems</div>
-<h2>Explore my <span class="accent">automation systems.</span></h2>
-<p>Explore how I built workflows for video publishing, content production, and job discovery.</p>
-</div>
-<div class="showcase-shell">
-<div class="showcase-heading"><div><span class="showcase-kicker">VISWAVISNUS / SYSTEM OVERVIEW</span><h3>Automation Command Center</h3></div><a class="btn btn-primary" href="automation-hub.html">Open the Hub ↗</a></div>
-<div class="showcase-stats">
-<div><span>VIDEO AUTOMATION</span><strong>02</strong><small>Axiom Mind · German Decode</small></div>
-<div><span>CONTENT OPERATIONS</span><strong>LinkedIn</strong><small>Creative workflow experiments</small></div>
-<div><span>CAREER INTELLIGENCE</span><strong>Job discovery</strong><small>AI-assisted matching &amp; tracking</small></div>
-<div><span>WORKFLOW STACK</span><strong>n8n + Python</strong><small>APIs · GitHub Actions · data</small></div>
-</div>
-<div class="showcase-bottom"><span class="signal-dot"></span> Project architecture showcase · No live production metrics or private access exposed <a href="automation-hub.html">View all systems →</a></div>
-</div>
-<details class="workflow-preview">
-<summary>View the automation workflow</summary>
-<div aria-label="Illustrative automation workflow" class="engine">
-<div class="engine-top">
-<div class="engine-top-left">
-<div aria-hidden="true" class="window-dots">
-<span></span>
-<span></span>
-<span></span>
-</div>
-<span class="engine-mini-label">OPERATIONS → INTELLIGENCE</span>
-</div>
-<span class="engine-title">AUTOMATION ENGINE</span>
-<span aria-hidden="true" class="engine-status">◉</span>
-</div>
-<div class="engine-body">
-<div class="engine-node">
-<div class="engine-num">01</div>
-<div>
-<strong>Data Collection</strong>
-<small>
-            APIs · Sources · Operational Inputs
-          </small>
-</div>
-</div>
-<div aria-hidden="true" class="engine-line"></div>
-<div class="engine-node">
-<div class="engine-num">02</div>
-<div>
-<strong>Intelligent Processing</strong>
-<small>
-            AI Models · Logic · Data Transformation
-          </small>
-</div>
-</div>
-<div aria-hidden="true" class="engine-line"></div>
-<div class="engine-node">
-<div class="engine-num">03</div>
-<div>
-<strong>Automated Execution</strong>
-<small>
-            n8n · Python · Integrated Services
-          </small>
-</div>
-</div>
-<div aria-hidden="true" class="engine-line"></div>
-<div class="engine-node">
-<div class="engine-num">04</div>
-<div>
-<strong>Measurable Outcomes</strong>
-<small>
-            Content · Reports · Business Insights
-          </small>
-</div>
-</div>
-<div class="engine-bottom">
-<span>SYSTEM ARCHITECTURE</span>
-<strong>DESIGNED FOR AUTOMATION</strong>
-</div>
-</div>
-</div>
-</details>
-</section><section class="section" id="technology">
+<section class="section" id="technology">
 <div class="section-heading">
 <div class="eyebrow">05 / Technology &amp; Skills</div>
 <h2>
@@ -2357,7 +2053,7 @@ body {
 <div class="proof-grid">
 <article class="proof-card"><h3>Automation Hub</h3><p>Explore workflow architecture and project walkthroughs.</p><a class="project-evidence" href="automation-hub.html">Open Automation Hub →</a></article>
 <article class="proof-card"><h3>Free Library</h3><p>Read career and AI guides, download free PDFs, and use practical checklists and templates.</p><a class="project-evidence" href="library.html">Browse Free Library →</a></article>
-<article class="proof-card"><h3>LearnGerman</h3><p>Start with 30 A1 lessons, practise A1–B1 skills, or play Deutsch Quest: 28 game levels across four cities, with English explanations.</p><a class="project-evidence" href="learngerman/">Open LearnGerman →</a><br><a class="project-evidence" href="deutsch-quest/">Play German Game</a></article>
+<article class="proof-card"><h3>LearnGerman</h3><p>Start with 30 A1 lessons, practise A1–B1 skills, or play Deutsch Quest: 34 game levels, including four cities and everyday German, with English explanations.</p><a class="project-evidence" href="learngerman/">Open LearnGerman →</a><br><a class="project-evidence" href="deutsch-quest/">Play German Game</a></article>
 </div></section>
 <section class="section" id="contact">
 <div class="contact-panel">
@@ -2407,5 +2103,3 @@ body {
 </div>
 </body>
 </html>
-
-
