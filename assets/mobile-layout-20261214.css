@@ -38,3 +38,28 @@ iframe{max-width:100%}
 }
 @media(max-width:360px){.launch-routes{gap:10px}.launch-route{padding:13px}.launch-route strong{font-size:16px}.launch-paper strong{font-size:23px}.launch-paper{gap:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Fluid page frames: use the available screen, with small, consistent gutters.
+   Content-level reading widths and all small-screen layouts remain intact. */
+@media screen and (min-width:768px){
+ :root{--site-page-gutter:clamp(20px,2.5vw,48px)}
+ body>.container,body>.page-shell{
+  width:calc(100% - 2 * var(--site-page-gutter));
+  max-width:none;
+  margin-inline:auto;
+ }
+ body>.wrap{
+  width:100%;max-width:none;margin-inline:auto;
+  padding-inline:var(--site-page-gutter);
+ }
+ .launch-hub .launch-hub-nav{
+  width:calc(100% - 2 * var(--site-page-gutter));max-width:none;
+  margin-inline:auto;padding-inline:0;
+ }
+ .launch-hub .main{padding-inline:var(--site-page-gutter)}
+ .launch-hub .content{width:100%;max-width:none;margin-inline:0;padding-inline:0}
+ .page-shell>.tool-wrap{width:100%;max-width:none}
+}
+@media screen and (min-width:1200px){
+ .launch-home .hero-visual{width:min(100%,660px);max-width:660px}
+}
+
