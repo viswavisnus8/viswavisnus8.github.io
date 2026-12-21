@@ -1,0 +1,1135 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#080f1e" name="theme-color"/>
+<meta content="Job Discovery Automation — AI-assisted job collection, role matching and application tracking using n8n, APIs and Google Sheets." name="description"/>
+<link href="/favicon.svg?v=2" rel="icon" type="image/svg+xml"/>
+<title>Job Discovery Automation | Viswa Visnus</title>
+<style>
+/* ===== DESIGN SYSTEM ===== */
+:root {
+  color-scheme: dark;
+  --bg: #080f1e;
+  --panel: #111e31;
+  --panel2: #17283d;
+  --border: #2b4359;
+  --text: #f5f8ff;
+  --muted: #a9bad0;
+  --teal: #64e0bc;
+  --blue: #86d6f5;
+  --gold: #e4c389;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(
+      ellipse at 85% 6%,
+      #17545c55,
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 8% 49%,
+      #39432d30,
+      transparent 38%
+    ),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  line-height: 1.7;
+}
+
+a { color: inherit; text-decoration: none; }
+
+a:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 4px;
+}
+
+.container {
+  width:calc(100% - clamp(32px, 5vw, 80px));
+  margin: auto;
+}
+
+h1,h2,h3 { line-height: 1.16; }
+
+h1 {
+  font-size: clamp(40px,5.3vw,68px);
+  letter-spacing: -2px;
+  margin: 17px 0 24px;
+}
+
+h2 {
+  font-size: clamp(27px,3.5vw,42px);
+  letter-spacing: -1px;
+  margin: 12px 0 20px;
+}
+
+h3 { font-size: 19px; margin: 0 0 12px; }
+p { color: var(--muted); margin: 0 0 18px; }
+.accent { color: var(--teal); }
+
+.eyebrow {
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+section {
+  padding: 68px 0;
+  scroll-margin-top: 35px;
+}
+
+.section-intro {
+  max-width: 760px;
+  margin-bottom: 30px;
+}
+
+/* ===== HEADER ===== */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 24px 0;
+  border-bottom: 1px solid #ffffff18;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+.logo span { color: var(--teal); }
+
+nav {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #c6d8e8;
+  font-size: 13px;
+}
+
+nav a:hover { color: var(--teal); }
+
+/* ===== BUTTONS ===== */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 29px;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 13px 21px;
+  border: 1px solid #54867a;
+  border-radius: 11px;
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: 750;
+  transition: transform .2s;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn-primary {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #071c1e;
+}
+
+/* ===== HERO ===== */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr .95fr;
+  align-items: center;
+  gap: 55px;
+  padding: 92px 0 72px;
+}
+
+.lead {
+  max-width: 595px;
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px;
+  border: 1px solid #48776c;
+  border-radius: 30px;
+  color: #b9f8dd;
+  background: #17403680;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--teal);
+  border-radius: 50%;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.tag {
+  border: 1px solid #40536b;
+  border-radius: 25px;
+  padding: 6px 12px;
+  color: #c5d7e7;
+  font-size: 11px;
+}
+
+/* ===== HERO DASHBOARD ===== */
+.dashboard {
+  padding: 23px;
+  background: linear-gradient(145deg,#18303d,#101b2e);
+  border: 1px solid #456c78;
+  border-radius: 22px;
+  box-shadow: 0 30px 75px #0006;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #ffffff25;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.dashboard-header span { color: var(--teal); }
+
+.dashboard-subtitle {
+  margin: 20px 0 14px;
+  color: #aebfcf;
+  font-size: 12px;
+}
+
+.mini-job {
+  padding: 15px;
+  margin-bottom: 10px;
+  background: #12283b;
+  border: 1px solid #3d566c;
+  border-radius: 12px;
+}
+
+.mini-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.mini-top strong { font-size: 13px; }
+
+.score {
+  color: var(--teal);
+  font-weight: 850;
+  font-size: 16px;
+}
+
+.mini-job small {
+  display: block;
+  margin-top: 5px;
+  color: #b6c9d9;
+  font-size: 11px;
+}
+
+.progress {
+  height: 6px;
+  margin-top: 13px;
+  background: #3e5668;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress div {
+  height: 100%;
+  background: linear-gradient(90deg,#428e92,#64e0bc);
+  border-radius: 10px;
+}
+
+.dashboard-footer {
+  margin-top: 17px;
+  color: #aebfcf;
+  text-align: center;
+  font-size: 10px;
+}
+
+/* ===== FACTS ===== */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 16px;
+}
+
+.fact {
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+
+.fact strong {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--teal);
+  font-size: 21px;
+}
+
+.fact span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ===== OVERVIEW ===== */
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.card {
+  padding: 29px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+}
+
+.card p { font-size: 14px; }
+
+.card.highlight {
+  background: linear-gradient(140deg,#173d3c,#152239);
+  border-color: #45786a;
+}
+
+/* ===== SAMPLE MATCHES ===== */
+.match-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 18px;
+}
+
+.match-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.match-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+}
+
+.company {
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.match-score {
+  flex: none;
+  color: var(--teal);
+  font-size: 24px;
+  font-weight: 850;
+  letter-spacing: -1px;
+}
+
+.match-card h3 {
+  font-size: 19px;
+  margin: 16px 0 8px;
+  min-height: 46px;
+}
+
+.match-meta {
+  color: #b1c3d4;
+  font-size: 12px;
+}
+
+.match-card .progress { margin: 20px 0; }
+
+.match-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  border-top: 1px solid #ffffff18;
+  padding-top: 18px;
+}
+
+.job-status {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.pending {
+  background: #503d1e;
+  color: #f6d394;
+}
+
+.applied {
+  background: #1c4b3b;
+  color: #9ff1cb;
+}
+
+.match-date {
+  color: #9cb0c5;
+  font-size: 11px;
+}
+
+/* ===== WORKFLOW ===== */
+.workflow {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 16px;
+}
+
+.workflow-step {
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.step-num {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  margin-bottom: 17px;
+  background: #214b46;
+  color: var(--teal);
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.workflow-step h3 { font-size: 17px; }
+.workflow-step p { font-size: 13px; margin: 0; }
+
+/* ===== TRACKER TABLE ===== */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+table {
+  width: 100%;
+  min-width: 690px;
+  border-collapse: collapse;
+}
+
+th {
+  background: #1d3a52;
+  color: #c8f8e7;
+  font-size: 12px;
+  padding: 16px;
+  text-align: left;
+}
+
+td {
+  padding: 17px 16px;
+  border-top: 1px solid var(--border);
+  color: #c0d0de;
+  font-size: 13px;
+}
+
+td strong { color: var(--text); }
+td.score-cell { color: var(--teal); font-weight: 800; }
+
+.note {
+  margin-top: 24px;
+  padding: 18px 22px;
+  background: #192739;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 12px 12px 0;
+}
+
+.note p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* ===== TECH ===== */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 14px;
+}
+
+.tech-card {
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+
+.tech-card h3 { font-size: 17px; }
+.tech-card p { font-size: 12px; margin: 0; }
+
+/* ===== ROADMAP ===== */
+.roadmap {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
+}
+
+/* ===== STATUS ===== */
+.status-panel {
+  padding: 35px;
+  border: 1px solid #497b70;
+  border-radius: 20px;
+  background: linear-gradient(135deg,#163b3c,#101d30);
+}
+
+.status-panel p { font-size: 14px; }
+
+.status-panel ul {
+  padding-left: 20px;
+  color: #bed0de;
+  font-size: 14px;
+  line-height: 2;
+}
+
+/* ===== CONTACT ===== */
+.contact {
+  padding: 45px;
+  border: 1px solid #477b70;
+  border-radius: 21px;
+  background: linear-gradient(120deg,#194340,#142039);
+}
+
+.contact p { max-width: 690px; }
+
+/* ===== FOOTER ===== */
+footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 30px 0;
+  margin-top: 40px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer a { color: var(--teal); }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:950px) {
+  .hero { grid-template-columns: 1fr; }
+  .dashboard { max-width: 650px; }
+  .match-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .tech-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+@media(max-width:680px) {
+  .container { width: calc(100% - 32px); }
+  header { justify-content: center; }
+  nav { justify-content: center; gap: 16px; }
+
+  .hero {
+    padding: 60px 0 45px;
+    gap: 35px;
+  }
+
+  h1 { letter-spacing: -1px; }
+  section { padding: 48px 0; }
+
+  .facts,
+  .story,
+  .match-grid,
+  .workflow,
+  .tech-grid,
+  .roadmap {
+    grid-template-columns: 1fr;
+  }
+
+  .card,
+  .status-panel,
+  .contact { padding: 25px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+
+<link href="/assets/accessibility.css" rel="stylesheet"/>
+<link href="/projects/job-discovery.html" rel="canonical"/>
+<link href="/assets/site-balanced-v1.css?v=20261220-1" rel="stylesheet"/><script defer="" src="/assets/site-balanced-v1.js?v=20261220-1"></script><meta content="noindex,nofollow" name="robots"/></head>
+<body class="balanced-support" id="vw-balanced-preview">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="container">
+<!-- ===== HEADER ===== -->
+<header class="vw-header"><a class="vw-logo cursor-interaction" href="/previews/balanced-wide-v1/index.html">VISWAVISNUS<span>.</span></a><nav aria-label="Main navigation"><a class="cursor-interaction" href="/previews/balanced-wide-v1/index.html#about">About</a><a class="cursor-interaction" href="/previews/balanced-wide-v1/index.html#experience">Experience</a><a class="cursor-interaction" href="/previews/balanced-wide-v1/learngerman/index.html">Learn German</a><a aria-current="page" class="cursor-interaction" href="/previews/balanced-wide-v1/projects/index.html">Projects</a><a class="cursor-interaction" href="/previews/balanced-wide-v1/index.html#contact">Contact</a><a class="vw-cv" href="https://viswavisnus.com/assets/Viswanathan-Selvaraj-CV-DE.pdf" rel="noopener" target="_blank">Download CV ↓</a></nav></header>
+<main id="main" tabindex="-1">
+<!-- ===== HERO ===== -->
+<section class="hero">
+<div>
+<div class="status-pill">
+<span class="status-dot"></span>
+      Working Tracker · Automation in Refinement
+    </div>
+<div class="eyebrow" style="margin-top:25px">
+      AI Automation / Career Technology
+    </div>
+<h1>
+      Job Discovery<br/>
+<span class="accent">Automation.</span>
+</h1>
+<p class="lead">
+      An AI-assisted job discovery and matching
+      workflow designed to identify relevant
+      opportunities, evaluate job requirements,
+      and organize application tracking.
+    </p>
+<p>
+      Combining job-source integrations,
+      AI-supported compatibility scoring,
+      and Google Sheets to make career
+      research more systematic.
+    </p>
+<div class="tags">
+<span class="tag">n8n</span>
+<span class="tag">AI Matching</span>
+<span class="tag">Job APIs</span>
+<span class="tag">Google Sheets</span>
+<span class="tag">JavaScript</span>
+</div>
+<div class="actions">
+<a class="btn btn-primary" href="#results">
+        Try the interactive demo
+      </a>
+<a class="btn" href="#workflow">
+        Explore Workflow
+      </a>
+</div>
+</div>
+<!-- FICTIONAL SAMPLE DASHBOARD -->
+<div class="dashboard">
+<div class="dashboard-header">
+<strong>JOB MATCHING ENGINE</strong>
+<span>SAMPLE DATA</span>
+</div>
+<div class="dashboard-subtitle">
+      Fictional sample matches · demonstration only
+    </div>
+<div class="mini-job">
+<div class="mini-top">
+<strong>Example Company A</strong>
+<span class="score">88%</span>
+</div>
+<small>Facility Manager · Berlin</small>
+<div class="progress">
+<div style="width:88%"></div>
+</div>
+</div>
+<div class="mini-job">
+<div class="mini-top">
+<strong>Example Company B</strong>
+<span class="score">82%</span>
+</div>
+<small>Facility Management · Berlin</small>
+<div class="progress">
+<div style="width:82%"></div>
+</div>
+</div>
+<div class="mini-job">
+<div class="mini-top">
+<strong>Example Company C</strong>
+<span class="score">76%</span>
+</div>
+<small>Business Development · Berlin</small>
+<div class="progress">
+<div style="width:76%"></div>
+</div>
+</div>
+<div class="dashboard-footer">
+      Illustrative scores · Fictional jobs · No live vacancies
+    </div>
+</div>
+</section>
+<!-- ===== PROJECT FACTS ===== -->
+<div class="facts">
+<div class="fact">
+<strong>Multi-source</strong>
+<span>Job discovery and data collection</span>
+</div>
+<div class="fact">
+<strong>AI Scoring</strong>
+<span>Role compatibility and skill-gap analysis</span>
+</div>
+<div class="fact">
+<strong>Google Sheets</strong>
+<span>Centralized application tracking</span>
+</div>
+</div>
+<!-- ===== PROJECT OVERVIEW ===== -->
+<section id="overview">
+<div class="section-intro">
+<div class="eyebrow">01 / Project Overview</div>
+<h2>
+      Making job discovery<br/>
+<span class="accent">more systematic.</span>
+</h2>
+</div>
+<div class="story">
+<article class="card">
+<h3>The Challenge</h3>
+<p>
+        Searching different career platforms,
+        reading job descriptions, identifying
+        skill requirements, and tracking applications
+        creates repetitive manual work.
+      </p>
+<p>
+        Without a centralized system, comparing
+        opportunities and monitoring application
+        progress becomes difficult.
+      </p>
+</article>
+<article class="card highlight">
+<h3>The Solution</h3>
+<p>
+        Build a structured workflow that collects
+        job information, analyzes relevance,
+        identifies possible skill gaps, and
+        stores the results in Google Sheets.
+      </p>
+<p>
+        Each opportunity can then be reviewed,
+        prioritized, and tracked without
+        automatically submitting an application.
+      </p>
+</article>
+</div>
+</section>
+<section id="results"><div class="section-intro"><div class="eyebrow">Interactive project demo</div><h2>Explore a sample <span class="accent">job review queue.</span></h2><p>Select a fictional job, preview the application preparation steps, or mark it reviewed. This is a browser-only demonstration; your real tracker stays private.</p></div><div id="job-demo-sample">
+<style>
+    #job-demo-sample{font:16px/1.6 'Segoe UI',Arial,sans-serif;color:#edf4ff;background:#090f1c;border:1px solid #263953;border-radius:22px;overflow:hidden}
+    #job-demo-sample *{box-sizing:border-box}
+    #job-demo-sample header{padding:22px 26px;border-bottom:1px solid #263953;background:#101c30;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    #job-demo-sample section{padding:22px;scroll-margin-top:24px}
+    #job-demo-sample footer{display:block;margin:0}
+    #job-demo-sample .brand{font-weight:700;letter-spacing:1px;font-size:12px;color:#92caff}
+    #job-demo-sample h2{font-size:24px;line-height:1.2;margin:6px 0;font-weight:650}
+    #job-demo-sample .badge{color:#87dbc8;border:1px solid #315b59;background:#163235;padding:5px 10px;border-radius:20px;font-size:12px}
+    #job-demo-sample .flow{display:flex;flex-wrap:wrap;gap:10px;padding:18px 26px;color:#9cb1cd;font-size:12px;border-bottom:1px solid #263953}
+    #job-demo-sample .flow strong{color:#78c9ff}
+    #job-demo-sample .layout{display:grid;grid-template-columns:minmax(235px,0.9fr) minmax(0,1.2fr)}
+    #job-demo-sample .queue{padding:22px;border-right:1px solid #263953;display:flex;flex-direction:column;gap:12px}
+    #job-demo-sample h3{margin:0 0 6px;font-size:16px}
+    #job-demo-sample .job{font:inherit;color:#edf4ff;text-align:left;background:#111e31;border:1px solid #2a3c55;border-radius:12px;padding:15px;width:100%;cursor:pointer}
+    #job-demo-sample .job[aria-pressed=true]{border-color:#5aaeff;background:#152f50;box-shadow:0 0 0 1px #5aaeff}
+    #job-demo-sample .job strong{display:block;font-size:14px;margin-bottom:5px}
+    #job-demo-sample small{font-size:12px;color:#b0bfd3}
+    #job-demo-sample .status{display:block;color:#88cfff;font-size:12px;margin-top:12px}
+    #job-demo-sample .detail{padding:22px 26px;min-width:0;background:radial-gradient(ellipse at top right,#173c643d,transparent 70%)}
+    #job-demo-sample .detail h3{font-size:20px}
+    #job-demo-sample .tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+    #job-demo-sample .tags span{background:#16273d;color:#b8dfff;padding:4px 9px;border-radius:6px;font-size:12px}
+    #job-demo-sample .section{border-top:1px solid #263953;padding-top:16px;margin-top:18px}
+    #job-demo-sample p{margin:6px 0 12px;color:#bbcadc}
+    #job-demo-sample .actions{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 10px}
+    #job-demo-sample .action{font:inherit;color:#edf4ff;border:1px solid #46617d;background:#18263b;border-radius:9px;padding:10px 13px;cursor:pointer}
+    #job-demo-sample .primary{background:#1768d5;border-color:#3886ed}
+    #job-demo-sample button:focus-visible{outline:2px solid #9fdfff;outline-offset:3px}
+    #job-demo-sample .result{padding:14px;background:#10243b;border-radius:10px;border:1px solid #2d4d70;margin-top:15px}
+    #job-demo-sample footer{padding:14px 26px;border-top:1px solid #263953;color:#9fb2ca;font-size:12px}
+    @media(max-width:600px){#job-demo-sample .layout{grid-template-columns:1fr}#job-demo-sample .queue{border-right:0;border-bottom:1px solid #263953}#job-demo-sample header,#job-demo-sample .detail{padding:20px}#job-demo-sample h2{font-size:21px}}
+  </style>
+<header><div><div class="brand">VISWAVISNUS / PROJECT DEMO</div><h2>Job Discovery Assistant</h2></div><span class="badge">Fictional sample data</span></header>
+<div class="flow"><strong>Discover jobs</strong><span>→</span><span>Check duplicates</span><span>→</span><span>Review fit</span><span>→</span><span>Prepare application</span></div>
+<div class="layout">
+<section aria-label="Sample job queue" class="queue"><h3>Review queue</h3>
+<button aria-pressed="true" class="job" data-job="operations"><strong>Business Operations Specialist</strong><small>Example Company A · Berlin · Hybrid</small><span class="status">Review required · Portal application</span></button>
+<button aria-pressed="false" class="job" data-job="sales"><strong>Sales Operations Coordinator</strong><small>Example Company B · Hamburg · Hybrid</small><span class="status">Review required · Portal application</span></button>
+<button aria-pressed="false" class="job" data-job="facility"><strong>Facility Services Coordinator</strong><small>Example Company C · Berlin · On-site</small><span class="status">Review required · Email application</span></button>
+</section>
+<section aria-label="Selected sample job" class="detail"><small>SELECTED OPPORTUNITY</small><h3 id="jd-title">Business Operations Specialist</h3><p id="jd-company">Example Company A · Berlin · Hybrid</p>
+<div class="tags" id="jd-tags"><span>Reporting</span><span>Team coordination</span><span>Excel</span></div>
+<div class="section"><h3>What needs checking?</h3><p id="jd-check">German language requirements, reporting responsibilities, and whether the role matches your experience.</p></div>
+<div class="section"><h3>Application preparation</h3><p id="jd-prep">Highlight relevant operations experience and reporting skills. Review every claim before using the documents.</p></div>
+<div class="actions"><button class="action primary" id="jd-preview">Preview application pack</button><button class="action" id="jd-review">Mark reviewed</button></div>
+<div aria-live="polite" hidden="" id="jd-result"></div>
+</section>
+</div>
+<footer class="vw-footer"><div><strong>VISWAVISNUS.</strong><span>Business operations. Useful systems. Lifelong learning.</span></div><nav aria-label="More to explore"><a class="cursor-interaction" href="/previews/balanced-wide-v1/automation-hub.html">Automation Hub</a><a class="cursor-interaction" href="/previews/balanced-wide-v1/library.html">Free Library &amp; PDFs</a><a href="https://viswavisnus.com/privacy.html" rel="noopener" target="_blank">Privacy</a></nav></footer>
+<script>
+    (()=>{
+      const root=document.getElementById('job-demo-sample');
+      const data={operations:{title:'Business Operations Specialist',company:'Example Company A · Berlin · Hybrid',tags:['Reporting','Team coordination','Excel'],check:'German language requirements, reporting responsibilities, and whether the role matches your experience.',prep:'Highlight relevant operations experience and reporting skills. Review every claim before using the documents.'},sales:{title:'Sales Operations Coordinator',company:'Example Company B · Hamburg · Hybrid',tags:['Sales reporting','CRM handoffs','Coordination'],check:'Required CRM experience, German level, and expectations for sales reporting.',prep:'Highlight retail performance tracking, B2B coordination, and process improvement. Include only tools you have actually used.'},facility:{title:'Facility Services Coordinator',company:'Example Company C · Berlin · On-site',tags:['Vendor coordination','Site readiness','Inventory'],check:'Required technical certifications, shift pattern, and German language requirements.',prep:'Highlight workplace readiness, vendor coordination, and facility services experience. Verify the application email before sending.'}};
+      let selected='operations';const reviewed=new Set();
+      function render(){const d=data[selected];root.querySelector('#jd-title').textContent=d.title;root.querySelector('#jd-company').textContent=d.company;root.querySelector('#jd-check').textContent=d.check;root.querySelector('#jd-prep').textContent=d.prep;const tags=root.querySelector('#jd-tags');tags.replaceChildren(...d.tags.map(t=>{const s=document.createElement('span');s.textContent=t;return s}));root.querySelectorAll('[data-job]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.job===selected)));root.querySelector('#jd-result').hidden=true;root.querySelector('#jd-review').textContent=reviewed.has(selected)?'Undo reviewed':'Mark reviewed';root.querySelectorAll('[data-job]').forEach(b=>{b.querySelector('.status').textContent=(reviewed.has(b.dataset.job)?'Reviewed':'Review required')+' · '+(b.dataset.job==='facility'?'Email application':'Portal application');});}
+      root.querySelectorAll('[data-job]').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.job;render();}));
+      function show(text){const r=root.querySelector('#jd-result');r.className='result';r.textContent=text;r.hidden=false;}
+      root.querySelector('#jd-preview').addEventListener('click',()=>show('Sample pack for '+data[selected].title+': job requirements checklist + suggested CV emphasis + cover-letter draft for review. This preview does not create or send files.'));
+      root.querySelector('#jd-review').addEventListener('click',()=>{if(reviewed.has(selected))reviewed.delete(selected);else reviewed.add(selected);render();show(reviewed.has(selected)?'Marked reviewed for this demo session. No application has been submitted.':'Returned to the review queue.');});
+
+    })();
+  </script>
+</div>
+</section>
+<!-- ===== WORKFLOW ===== -->
+<section id="workflow">
+<div class="section-intro">
+<div class="eyebrow">03 / System Architecture</div>
+<h2>
+      How the<br/>
+<span class="accent">automation works.</span>
+</h2>
+<p>
+      The project connects job discovery,
+      information processing, AI-assisted
+      matching, and application tracking.
+    </p>
+</div>
+<div class="workflow">
+<div class="workflow-step">
+<div class="step-num">01</div>
+<h3>Job Discovery</h3>
+<p>
+        Retrieve opportunities from supported
+        job APIs and authorized sources.
+      </p>
+</div>
+<div class="workflow-step">
+<div class="step-num">02</div>
+<h3>Data Preparation</h3>
+<p>
+        Normalize job titles, companies,
+        locations, descriptions, and URLs.
+      </p>
+</div>
+<div class="workflow-step">
+<div class="step-num">03</div>
+<h3>AI Matching</h3>
+<p>
+        Compare role requirements with
+        professional skills and experience.
+      </p>
+</div>
+<div class="workflow-step">
+<div class="step-num">04</div>
+<h3>Skill-Gap Analysis</h3>
+<p>
+        Highlight relevant requirements
+        and possible missing skills.
+      </p>
+</div>
+<div class="workflow-step">
+<div class="step-num">05</div>
+<h3>Tracker Updates</h3>
+<p>
+        Record opportunities, match scores,
+        application links, and related notes
+        in Google Sheets.
+      </p>
+</div>
+<div class="workflow-step">
+<div class="step-num">06</div>
+<h3>Human Review</h3>
+<p>
+        Evaluate opportunities and decide
+        which applications to pursue.
+      </p>
+</div>
+</div>
+<div class="note">
+<p>
+<strong>Implementation status:</strong>
+      Working job collection, analysis,
+      and spreadsheet tracking have been
+      demonstrated. Broader source coverage,
+      deduplication, and unattended reliability
+      remain areas for refinement.
+    </p>
+</div>
+</section>
+<!-- ===== TRACKER STRUCTURE ===== -->
+<section id="tracker">
+<div class="section-intro">
+<div class="eyebrow">04 / Data Management</div>
+<h2>
+      One centralized<br/>
+<span class="accent">application tracker.</span>
+</h2>
+<p>
+      Google Sheets brings discovery results,
+      AI assessments, and application progress
+      together in one structured workspace.
+    </p>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Company</th>
+<th>Sample role</th>
+<th>Location</th>
+<th>Illustrative score</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Example Company A</strong></td>
+<td>Facility Manager</td>
+<td>Berlin</td>
+<td class="score-cell">88%</td>
+<td>
+<span class="job-status pending">
+              Pending
+            </span>
+</td>
+</tr>
+<tr>
+<td><strong>Example Company B</strong></td>
+<td>Facility Management</td>
+<td>Berlin</td>
+<td class="score-cell">82%</td>
+<td>
+<span class="job-status pending">
+              Pending
+            </span>
+</td>
+</tr>
+<tr>
+<td><strong>Example Company C</strong></td>
+<td>Business Development</td>
+<td>Berlin</td>
+<td class="score-cell">76%</td>
+<td>
+<span class="job-status applied">
+              Reviewed
+            </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<p>
+      The table above uses fictional sample records. The internal tracker contains additional
+      fields including Date, Portal, Company,
+      Role, Location, URL, Fit Score,
+      Missing Skills, Status, and Outreach Note.
+      The complete spreadsheet remains private.
+    </p>
+</div>
+</section>
+<!-- ===== TECHNOLOGIES ===== -->
+<section id="technologies">
+<div class="section-intro">
+<div class="eyebrow">05 / Technology Stack</div>
+<h2>
+      Tools behind<br/>
+<span class="accent">the workflow.</span>
+</h2>
+</div>
+<div class="tech-grid">
+<div class="tech-card">
+<h3>n8n</h3>
+<p>
+        Workflow orchestration,
+        integrations, and processing.
+      </p>
+</div>
+<div class="tech-card">
+<h3>Job APIs</h3>
+<p>
+        Collection of job listing
+        data from supported sources.
+      </p>
+</div>
+<div class="tech-card">
+<h3>AI Evaluation</h3>
+<p>
+        Role compatibility scores
+        and requirement analysis.
+      </p>
+</div>
+<div class="tech-card">
+<h3>Google Sheets</h3>
+<p>
+        Centralized data storage
+        and application tracking.
+      </p>
+</div>
+<div class="tech-card">
+<h3>JavaScript</h3>
+<p>
+        Data normalization,
+        transformation, and logic.
+      </p>
+</div>
+<div class="tech-card">
+<h3>REST APIs</h3>
+<p>
+        Integration between job
+        platforms and workflow tools.
+      </p>
+</div>
+<div class="tech-card">
+<h3>Data Filtering</h3>
+<p>
+        Job relevance, location,
+        and requirement screening.
+      </p>
+</div>
+<div class="tech-card">
+<h3>Workflow Monitoring</h3>
+<p>
+        Tracking execution issues
+        and improving reliability.
+      </p>
+</div>
+</div>
+</section>
+<!-- ===== DEVELOPMENT ROADMAP ===== -->
+<section id="development">
+<div class="section-intro">
+<div class="eyebrow">06 / Future Improvements</div>
+<h2>
+      Developing a<br/>
+<span class="accent">more reliable system.</span>
+</h2>
+</div>
+<div class="roadmap">
+<article class="card">
+<h3>More Job Sources</h3>
+<p>
+        Expand supported job feeds and
+        legitimate API integrations.
+      </p>
+</article>
+<article class="card">
+<h3>Improved AI Matching</h3>
+<p>
+        Refine scoring consistency,
+        relevant skills, and
+        matching explanations.
+      </p>
+</article>
+<article class="card">
+<h3>Duplicate Prevention</h3>
+<p>
+        Improve job identity matching
+        to reduce repeated records.
+      </p>
+</article>
+<article class="card">
+<h3>Execution Reliability</h3>
+<p>
+        Strengthen scheduling,
+        monitoring, and recovery
+        from workflow errors.
+      </p>
+</article>
+</div>
+</section>
+<!-- ===== PRIVACY & CONTROL ===== -->
+<section id="privacy">
+<div class="status-panel">
+<div class="eyebrow">
+      07 / Responsible Automation
+    </div>
+<h2>
+      AI-assisted discovery.<br/>
+<span class="accent">Human-controlled decisions.</span>
+</h2>
+<p>
+      The purpose of the system is to support
+      job research and prioritization.
+      Match scores are estimates that require
+      human interpretation.
+    </p>
+<ul>
+<li>Application decisions remain under human control</li>
+<li>The public demo does not send emails or submit applications</li>
+<li>Internal application records are not publicly shared</li>
+<li>API credentials and private configurations remain protected</li>
+<li>Public examples use fictional employers and are not live vacancies</li>
+</ul>
+</div>
+</section>
+<!-- ===== CONTACT ===== -->
+<section>
+<div class="contact">
+<div class="eyebrow">Explore More</div>
+<h2>
+      Interested in<br/>
+<span class="accent">practical AI automation?</span>
+</h2>
+<p>
+      Job Discovery Automation demonstrates
+      how data collection, AI analysis,
+      and structured workflow design
+      can support real-world operations.
+    </p>
+<div class="actions">
+<a class="btn btn-primary" href="/previews/balanced-wide-v1/index.html#projects">
+        Explore Other Projects →
+      </a>
+<a class="btn" href="https://www.linkedin.com/in/viswanathan-selvaraj-23a226165/" rel="noopener noreferrer" target="_blank">
+        Connect on LinkedIn
+      </a>
+</div>
+</div>
+</section>
+</main><section aria-label="Useful next steps" class="vw-support-related"><h2>Keep the next step useful.</h2><div class="vw-three"><a href="/previews/balanced-wide-v1/projects/index.html"><strong>Explore all projects →</strong><p>Automation, learning, videos and books.</p></a><a href="/previews/balanced-wide-v1/automation-hub.html"><strong>Automation Hub →</strong><p>Understand the inputs, checks and outputs.</p></a><a href="/previews/balanced-wide-v1/index.html#contact"><strong>Talk about a project →</strong><p>Connect practical work with your next idea.</p></a></div></section>
+<!-- ===== FOOTER ===== -->
+<footer>
+<span>
+    © 2026 Viswanathan Selvaraj · AI &amp; Automation
+  </span>
+<span>
+<a href="/previews/balanced-wide-v1/privacy.html">Privacy Policy</a>
+    ·
+    <a href="/previews/balanced-wide-v1/index.html">Back to Homepage</a>
+</span>
+</footer>
+</div>
+</body>
+</html>
