@@ -594,26 +594,15 @@ footer a { color: var(--teal); }
   * { transition: none !important; }
 }
 </style>
-<script defer src="../assets/analytics.js"></script>
-<link rel="stylesheet" href="../assets/accessibility.css">
-<link rel="canonical" href="https://viswavisnus.com/projects/job-discovery.html">
-<link rel="stylesheet" href="/assets/mobile-layout-20261214.css?v=4"></head>
-<body>
+<script defer="" src="/assets/analytics.js"></script>
+<link href="/assets/accessibility.css" rel="stylesheet"/>
+<link href="/projects/job-discovery.html" rel="canonical"/>
+<link href="/assets/site-balanced-v1.css?v=20261220-2" rel="stylesheet"/><script defer="" src="/assets/site-balanced-v1.js?v=20261220-2"></script></head>
+<body class="balanced-support" id="vw-balanced-preview">
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="container">
 <!-- ===== HEADER ===== -->
-<header>
-<a class="logo" href="../index.html">
-    VISWAVISNUS<span>.</span>
-</a>
-<nav aria-label="Main navigation">
-<a href="../index.html">Home</a>
-<a href="../index.html#projects">Projects</a>
-<a href="#results">Demo</a>
-<a href="#workflow">Workflow</a>
-<a href="../index.html#contact">Contact</a>
-<a href="../automation-hub.html">Automation Hub</a></nav>
-</header>
+<header class="vw-header"><a class="vw-logo cursor-interaction" href="/">VISWAVISNUS<span>.</span></a><nav aria-label="Main navigation"><a class="cursor-interaction" href="/#about">About</a><a class="cursor-interaction" href="/#experience">Experience</a><a class="cursor-interaction" href="/learngerman/">Learn German</a><a aria-current="page" class="cursor-interaction" href="/projects/">Projects</a><a class="cursor-interaction" href="/#contact">Contact</a><a class="vw-cv" href="https://viswavisnus.com/assets/Viswanathan-Selvaraj-CV-DE.pdf" rel="noopener" target="_blank">Download CV ↓</a></nav></header>
 <main id="main" tabindex="-1">
 <!-- ===== HERO ===== -->
 <section class="hero">
@@ -757,7 +746,7 @@ footer a { color: var(--teal); }
 </div>
 </section>
 <section id="results"><div class="section-intro"><div class="eyebrow">Interactive project demo</div><h2>Explore a sample <span class="accent">job review queue.</span></h2><p>Select a fictional job, preview the application preparation steps, or mark it reviewed. This is a browser-only demonstration; your real tracker stays private.</p></div><div id="job-demo-sample">
-  <style>
+<style>
     #job-demo-sample{font:16px/1.6 'Segoe UI',Arial,sans-serif;color:#edf4ff;background:#090f1c;border:1px solid #263953;border-radius:22px;overflow:hidden}
     #job-demo-sample *{box-sizing:border-box}
     #job-demo-sample header{padding:22px 26px;border-bottom:1px solid #263953;background:#101c30;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
@@ -790,24 +779,24 @@ footer a { color: var(--teal); }
     #job-demo-sample footer{padding:14px 26px;border-top:1px solid #263953;color:#9fb2ca;font-size:12px}
     @media(max-width:600px){#job-demo-sample .layout{grid-template-columns:1fr}#job-demo-sample .queue{border-right:0;border-bottom:1px solid #263953}#job-demo-sample header,#job-demo-sample .detail{padding:20px}#job-demo-sample h2{font-size:21px}}
   </style>
-  <header><div><div class="brand">VISWAVISNUS / PROJECT DEMO</div><h2>Job Discovery Assistant</h2></div><span class="badge">Fictional sample data</span></header>
-  <div class="flow"><strong>Discover jobs</strong><span>→</span><span>Check duplicates</span><span>→</span><span>Review fit</span><span>→</span><span>Prepare application</span></div>
-  <div class="layout">
-    <section class="queue" aria-label="Sample job queue"><h3>Review queue</h3>
-      <button class="job" data-job="operations" aria-pressed="true"><strong>Business Operations Specialist</strong><small>Example Company A · Berlin · Hybrid</small><span class="status">Review required · Portal application</span></button>
-      <button class="job" data-job="sales" aria-pressed="false"><strong>Sales Operations Coordinator</strong><small>Example Company B · Hamburg · Hybrid</small><span class="status">Review required · Portal application</span></button>
-      <button class="job" data-job="facility" aria-pressed="false"><strong>Facility Services Coordinator</strong><small>Example Company C · Berlin · On-site</small><span class="status">Review required · Email application</span></button>
-    </section>
-    <section class="detail" aria-label="Selected sample job"><small>SELECTED OPPORTUNITY</small><h3 id="jd-title">Business Operations Specialist</h3><p id="jd-company">Example Company A · Berlin · Hybrid</p>
-      <div class="tags" id="jd-tags"><span>Reporting</span><span>Team coordination</span><span>Excel</span></div>
-      <div class="section"><h3>What needs checking?</h3><p id="jd-check">German language requirements, reporting responsibilities, and whether the role matches your experience.</p></div>
-      <div class="section"><h3>Application preparation</h3><p id="jd-prep">Highlight relevant operations experience and reporting skills. Review every claim before using the documents.</p></div>
-      <div class="actions"><button class="action primary" id="jd-preview">Preview application pack</button><button class="action" id="jd-review">Mark reviewed</button></div>
-      <div id="jd-result" aria-live="polite" hidden></div>
-    </section>
-  </div>
-  <footer>Concept preview · No live job search, document generation, emails, or application submissions.</footer>
-  <script>
+<header><div><div class="brand">VISWAVISNUS / PROJECT DEMO</div><h2>Job Discovery Assistant</h2></div><span class="badge">Fictional sample data</span></header>
+<div class="flow"><strong>Discover jobs</strong><span>→</span><span>Check duplicates</span><span>→</span><span>Review fit</span><span>→</span><span>Prepare application</span></div>
+<div class="layout">
+<section aria-label="Sample job queue" class="queue"><h3>Review queue</h3>
+<button aria-pressed="true" class="job" data-job="operations"><strong>Business Operations Specialist</strong><small>Example Company A · Berlin · Hybrid</small><span class="status">Review required · Portal application</span></button>
+<button aria-pressed="false" class="job" data-job="sales"><strong>Sales Operations Coordinator</strong><small>Example Company B · Hamburg · Hybrid</small><span class="status">Review required · Portal application</span></button>
+<button aria-pressed="false" class="job" data-job="facility"><strong>Facility Services Coordinator</strong><small>Example Company C · Berlin · On-site</small><span class="status">Review required · Email application</span></button>
+</section>
+<section aria-label="Selected sample job" class="detail"><small>SELECTED OPPORTUNITY</small><h3 id="jd-title">Business Operations Specialist</h3><p id="jd-company">Example Company A · Berlin · Hybrid</p>
+<div class="tags" id="jd-tags"><span>Reporting</span><span>Team coordination</span><span>Excel</span></div>
+<div class="section"><h3>What needs checking?</h3><p id="jd-check">German language requirements, reporting responsibilities, and whether the role matches your experience.</p></div>
+<div class="section"><h3>Application preparation</h3><p id="jd-prep">Highlight relevant operations experience and reporting skills. Review every claim before using the documents.</p></div>
+<div class="actions"><button class="action primary" id="jd-preview">Preview application pack</button><button class="action" id="jd-review">Mark reviewed</button></div>
+<div aria-live="polite" hidden="" id="jd-result"></div>
+</section>
+</div>
+<footer class="vw-footer"><div><strong>VISWAVISNUS.</strong><span>Business operations. Useful systems. Lifelong learning.</span></div><nav aria-label="More to explore"><a class="cursor-interaction" href="/automation-hub.html">Automation Hub</a><a class="cursor-interaction" href="/library.html">Free Library &amp; PDFs</a><a href="https://viswavisnus.com/privacy.html" rel="noopener" target="_blank">Privacy</a></nav></footer>
+<script>
     (()=>{
       const root=document.getElementById('job-demo-sample');
       const data={operations:{title:'Business Operations Specialist',company:'Example Company A · Berlin · Hybrid',tags:['Reporting','Team coordination','Excel'],check:'German language requirements, reporting responsibilities, and whether the role matches your experience.',prep:'Highlight relevant operations experience and reporting skills. Review every claim before using the documents.'},sales:{title:'Sales Operations Coordinator',company:'Example Company B · Hamburg · Hybrid',tags:['Sales reporting','CRM handoffs','Coordination'],check:'Required CRM experience, German level, and expectations for sales reporting.',prep:'Highlight retail performance tracking, B2B coordination, and process improvement. Include only tools you have actually used.'},facility:{title:'Facility Services Coordinator',company:'Example Company C · Berlin · On-site',tags:['Vendor coordination','Site readiness','Inventory'],check:'Required technical certifications, shift pattern, and German language requirements.',prep:'Highlight workplace readiness, vendor coordination, and facility services experience. Verify the application email before sending.'}};
@@ -821,7 +810,6 @@ footer a { color: var(--teal); }
     })();
   </script>
 </div>
-
 </section>
 <!-- ===== WORKFLOW ===== -->
 <section id="workflow">
@@ -1121,7 +1109,7 @@ footer a { color: var(--teal); }
       can support real-world operations.
     </p>
 <div class="actions">
-<a class="btn btn-primary" href="../index.html#projects">
+<a class="btn btn-primary" href="/index.html#projects">
         Explore Other Projects →
       </a>
 <a class="btn" href="https://www.linkedin.com/in/viswanathan-selvaraj-23a226165/" rel="noopener noreferrer" target="_blank">
@@ -1130,16 +1118,16 @@ footer a { color: var(--teal); }
 </div>
 </div>
 </section>
-</main>
+</main><section aria-label="Useful next steps" class="vw-support-related"><h2>Keep the next step useful.</h2><div class="vw-three"><a href="/projects/"><strong>Explore all projects →</strong><p>Automation, learning, videos and books.</p></a><a href="/automation-hub.html"><strong>Automation Hub →</strong><p>Understand the inputs, checks and outputs.</p></a><a href="/#contact"><strong>Talk about a project →</strong><p>Connect practical work with your next idea.</p></a></div></section>
 <!-- ===== FOOTER ===== -->
 <footer>
 <span>
     © 2026 Viswanathan Selvaraj · AI &amp; Automation
   </span>
 <span>
-<a href="../privacy.html">Privacy Policy</a>
+<a href="/privacy.html">Privacy Policy</a>
     ·
-    <a href="../index.html">Back to Homepage</a>
+    <a href="/index.html">Back to Homepage</a>
 </span>
 </footer>
 </div>
