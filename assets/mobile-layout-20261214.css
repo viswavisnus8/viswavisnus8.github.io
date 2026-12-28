@@ -64,3 +64,29 @@ iframe{max-width:100%}
  .launch-home .hero-visual{width:min(100%,660px);max-width:660px}
 }
 
+/* Portfolio reading scale: retain the existing layout and visual palette. */
+body.launch-home{font-size:18px;line-height:1.65;font-weight:400;color:#f5f8fe}
+body.launch-home .container{width:calc(100% - 48px);max-width:1240px;margin-inline:auto}
+body.launch-home main :is(p,li,dd){font-size:18px;line-height:1.65;font-weight:400;color:#d7e0ea}
+body.launch-home main :is(p,li,dd){max-width:72ch}
+body.launch-home .hero-copy>p.hero-intro{font-size:20px;line-height:1.6;max-width:62ch;color:#e4ebf4}
+body.launch-home .hero .hero-copy h1{font-size:clamp(44px,4vw,68px)}
+body.launch-home .hero-copy>p.open-to-work{max-width:62ch}
+body.launch-home .site-header nav a{font-size:16px;font-weight:500}
+body.launch-home :is(.btn,.launch-route b,.launch-project a,.launch-inline-links a){font-size:16px;font-weight:600;min-height:44px}
+body.launch-home :is(.eyebrow,.launch-kicker,.experience-category,.launch-art small){font-size:13px;color:#a5c9ff}
+body.launch-home :is(.role-date,.achievement-tag,.hero-results dt,.launch-meta,.launch-route span,.launch-flow span,.launch-top-links,.capability-list,.launch-project-content>span){font-size:14px;color:#d7e0ea}
+body.launch-home :is(.experience-note,.proof-metrics strong,.footer-inner,.footer-inner a){font-size:14px;color:#d7e0ea}
+body.launch-home .contact-panel{max-width:920px;margin-inline:auto}
+body.launch-home .contact-panel p{max-width:72ch}
+@media(max-width:767px){
+ body.launch-home .container{width:calc(100% - 32px)}
+ body.launch-home main :is(p,li,dd){font-size:17px}
+ body.launch-home .hero-copy>p.hero-intro{font-size:19px}
+ body.launch-home .hero .hero-copy h1{font-size:clamp(38px,9vw,44px)}
+ body.launch-home .site-header nav a{font-size:15.5px;min-height:44px;display:inline-flex;align-items:center}
+ body.launch-home :is(.eyebrow,.launch-kicker,.experience-category,.launch-art small){font-size:13px}
+ body.launch-home :is(.role-date,.hero-results dt,.launch-meta,.launch-route span){font-size:14px}
+ body.launch-home #contact .contact-actions .btn{width:100%}
+}
+
