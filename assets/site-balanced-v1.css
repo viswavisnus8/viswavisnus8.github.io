@@ -59,3 +59,25 @@ body.balanced-support{max-width:none!important;padding:0!important;color:#edf5fb
  #vw-balanced-preview .vw-contact-actions :is(a,button){min-height:44px}
  #vw-balanced-preview .vw-flow-human,#vw-balanced-preview .vw-flow-tools{font-size:17px!important}
 }
+
+/* Full-width desktop canvas with readable text measures on every main page. */
+@media(min-width:900px){
+ #vw-balanced-preview .vw-site{width:100%;max-width:none;margin-inline:auto;padding-inline:clamp(24px,2.5vw,56px)}
+ #vw-balanced-preview .vw-header,#vw-balanced-preview .vw-footer{width:100%}
+ #vw-balanced-preview .vw-page-intro{padding-block:clamp(50px,5vw,88px) clamp(30px,3vw,52px)}
+ #vw-balanced-preview .vw-page-intro h1,#vw-balanced-preview :is(.vw-german-hero,.vw-automation-hero,.vw-library-hero) h1{font-size:clamp(58px,4.5vw,88px)}
+ #vw-balanced-preview .vw-section{margin:clamp(60px,5vw,96px) 0}
+ #vw-balanced-preview .vw-section-head h2{font-size:clamp(40px,2.9vw,58px)}
+ #vw-balanced-preview .vw-german-hero,#vw-balanced-preview .vw-automation-hero,#vw-balanced-preview .vw-library-hero{gap:clamp(40px,5vw,100px);margin-block:clamp(48px,5vw,90px)}
+ #vw-balanced-preview .vw-project-grid{gap:clamp(24px,2vw,38px)}
+ #vw-balanced-preview .vw-project-art{height:clamp(220px,16vw,320px)}
+ #vw-balanced-preview .vw-project-copy{padding:clamp(28px,2.2vw,42px)}
+ #vw-balanced-preview .vw-project-copy h2{font-size:clamp(34px,2.1vw,44px)}
+ #vw-balanced-preview .vw-three,#vw-balanced-preview .vw-four-routes,#vw-balanced-preview .vw-four-guides{gap:clamp(20px,1.7vw,32px)}
+ #vw-balanced-preview .vw-content-tile{padding:clamp(28px,2vw,40px)}
+ #vw-balanced-preview .vw-learning-feature{padding:clamp(32px,2.6vw,50px);gap:clamp(28px,2.5vw,48px)}
+ #vw-balanced-preview .vw-workflow-detail{grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr)}
+ #vw-balanced-preview .vw-flow-main,#vw-balanced-preview .vw-workflow-detail aside{padding:clamp(28px,2.2vw,42px)}
+ #vw-balanced-preview .vw-contact{gap:clamp(32px,4vw,80px);padding:clamp(36px,3vw,58px)}
+ #vw-balanced-preview :is(p,li,dd){max-width:72ch}
+}
