@@ -1,0 +1,41 @@
+.site-aligned { --site-width:1180px; --site-gap:clamp(16px,3vw,32px); --site-gold:#ffd66e; font-family:system-ui,Arial,sans-serif; font-size:17px; line-height:1.6; }
+.site-aligned .shell,
+.site-aligned.launch-home .container,
+.site-aligned .wrap,
+.site-aligned .balanced-german .vw-site {
+  box-sizing:border-box;
+  width:calc(100% - 2 * var(--site-gap)) !important;
+  max-width:var(--site-width) !important;
+  margin-inline:auto !important;
+  padding-inline:0;
+}
+.site-aligned .site-common-nav { position:relative; display:flex; justify-content:space-between; align-items:center; gap:12px 24px; padding:12px 0; border-bottom:1px solid #52708b; }
+.site-common-nav nav,.site-learning-nav { display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px; }
+.site-common-nav a,.site-learning-nav a,.chapter-navigation a { display:inline-flex; align-items:center; min-height:44px; padding:4px 8px; font-size:15.5px; font-weight:600; color:#ecf5ff; text-decoration:none; }
+.site-common-nav a.site-wordmark { font-weight:850; letter-spacing:.025em; padding-inline:0; }
+.site-learning-nav { padding-block:6px; border-bottom:1px solid #36546c; }
+.site-common-nav a:hover,.site-learning-nav a:hover,.chapter-navigation a:hover { color:var(--site-gold); }
+.site-aligned a:focus-visible,.site-aligned button:focus-visible { outline:3px solid var(--site-gold); outline-offset:3px; }
+.site-aligned main h1 { font-size:clamp(36px,4.6vw,64px) !important; line-height:1.08 !important; }
+.site-aligned main h2 { font-size:clamp(26px,3vw,42px) !important; line-height:1.15 !important; }
+.site-aligned main h3 { font-size:clamp(20px,2vw,25px) !important; line-height:1.22 !important; }
+.site-aligned main p,.site-aligned #activity p { font-size:17px; line-height:1.6; overflow-wrap:anywhere; }
+.site-aligned .hero p { max-width:65ch; }
+.site-aligned .work-badge { width:fit-content; max-width:100%; color:#ffde84; background:#26374c; border:1px solid #8e7a49; border-radius:14px; padding:6px 12px; font-weight:700; }
+.site-aligned .hero .buttons { display:flex; flex-wrap:wrap; gap:10px; }
+.site-aligned .hero .buttons a { min-height:44px; justify-content:center; }
+.site-aligned [hidden] { display:none !important; }
+.site-aligned .chapter-navigation:not([hidden]) { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.site-aligned .practice-module details[id] { scroll-margin-top:20px; }
+.site-aligned .card { min-width:0; overflow-wrap:anywhere; }
+.site-aligned main img,.site-aligned main audio { max-width:100%; }
+.site-aligned.focused-lesson #classroom h3 { font-size:clamp(29px,4vw,48px) !important; }
+@media(max-width:700px) {
+  .site-aligned .site-common-nav { flex-direction:column; align-items:flex-start; }
+  .site-aligned .site-common-nav nav,.site-aligned .site-learning-nav { gap:2px 5px; }
+  .site-aligned .site-common-nav nav a,.site-aligned .site-learning-nav a { padding-inline:6px; font-size:15px; }
+  .site-aligned .hero .buttons { display:grid; grid-template-columns:minmax(0,1fr); }
+  .site-aligned .hero .buttons a { width:100%; }
+  .site-aligned .grid,.site-aligned .levels,.site-aligned .launch-four,.site-aligned .launch-three,.site-aligned .vw-four-routes,.site-aligned .vw-three { grid-template-columns:minmax(0,1fr) !important; }
+  .site-aligned .hero > *,.site-aligned .grid > * { min-width:0; }
+}
