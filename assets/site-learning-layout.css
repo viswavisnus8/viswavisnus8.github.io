@@ -36,6 +36,6 @@
   .site-aligned .site-common-nav nav a,.site-aligned .site-learning-nav a { padding-inline:6px; font-size:15px; }
   .site-aligned .hero .buttons { display:grid; grid-template-columns:minmax(0,1fr); }
   .site-aligned .hero .buttons a { width:100%; }
-  .site-aligned .grid,.site-aligned .levels,.site-aligned .launch-four,.site-aligned .launch-three,.site-aligned .vw-four-routes,.site-aligned .vw-three { grid-template-columns:minmax(0,1fr) !important; }
+  .site-aligned .grid,.site-aligned .levels,.site-aligned .launch-routes,.site-aligned .launch-four,.site-aligned .launch-three,.site-aligned .vw-four-routes,.site-aligned .vw-three { grid-template-columns:minmax(0,1fr) !important; }
   .site-aligned .hero > *,.site-aligned .grid > * { min-width:0; }
 }
