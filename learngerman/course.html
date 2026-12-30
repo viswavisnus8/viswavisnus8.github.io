@@ -89,7 +89,7 @@ activity.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
 $('next-lesson').addEventListener('click',()=>openLesson((active+1)%LESSONS.length));
 $('back-lessons').addEventListener('click',()=>{$('lessons').scrollIntoView({behavior:'smooth'});room.classList.add('hide');drawLessons();stopAudio()});
 $('start-a1').addEventListener('click',()=>{openLesson(0);try{history.replaceState(null,'','#lesson-1')}catch(e){}});
-if(location.hash==='#lesson-1'){openLesson(0)}
+const match=location.hash.match(/^#lesson-(\d+)$/);if(match){openLesson(Number(match[1])-1)}
 else if(location.hash==='#lessons'){$('lessons').scrollIntoView({block:'start'})}
 drawLessons();updateProgress();
 })();
